@@ -20,7 +20,7 @@ public class Account {
     @Column(nullable = false)
     private BigDecimal balance;
 
-    private Double interestRate;
+    private BigDecimal interestRate;
 
     @Column(nullable = false)
     private Boolean isRecalc;
@@ -70,11 +70,11 @@ public class Account {
         this.balance = balance;
     }
 
-    public Double getInterestRate() {
+    public BigDecimal getInterestRate() {
         return interestRate;
     }
 
-    public void setInterestRate(Double interestRate) {
+    public void setInterestRate(BigDecimal interestRate) {
         this.interestRate = interestRate;
     }
 
