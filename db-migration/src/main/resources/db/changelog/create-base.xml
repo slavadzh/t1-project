@@ -266,4 +266,20 @@
         </createTable>
     </changeSet>
 
+    <changeSet id="error_log" author="slava">
+        <createTable tableName="error_log">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="timestamp" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="method_signature" type="VARCHAR(500)"/>
+            <column name="exception_message" type="VARCHAR(2000)"/>
+            <column name="stacktrace" type="CLOB"/>
+            <column name="params" type="CLOB"/>
+            <column name="level" type="VARCHAR(50)"/>
+        </createTable>
+    </changeSet>
+
 </databaseChangeLog>

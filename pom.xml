@@ -19,6 +19,7 @@
         <module>db-migration</module>
         <module>account-processing</module>
         <module>credit-processing</module>
+        <module>aspect-service</module>
     </modules>
     <properties>
         <java.version>21</java.version>

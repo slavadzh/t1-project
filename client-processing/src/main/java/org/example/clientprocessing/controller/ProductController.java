@@ -1,5 +1,6 @@
 package org.example.clientprocessing.controller;
 
+import org.example.aspectservice.annotation.HttpOutcomeRequestLog;
 import org.example.clientprocessing.dto.ProductDTO;
 import org.example.clientprocessing.entity.Product;
 import org.example.clientprocessing.service.ProductService;
@@ -18,6 +19,7 @@ public class ProductController {
     }
 
     @GetMapping
+    @HttpOutcomeRequestLog
     public ResponseEntity<?> findAll() {
         return ResponseEntity.ok(productService.findAll());
     }

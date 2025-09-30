@@ -36,3 +36,4 @@ build/
 /account-processing/src/main/resources/application.yaml
 /docker-compose.yml
 /db-migration/src/main/resources/application.yaml
+/aspect-service/src/main/resources/application.yaml

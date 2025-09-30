@@ -1,5 +1,6 @@
 package org.example.clientprocessing.controller;
 
+import org.example.aspectservice.annotation.HttpIncomeRequestLog;
 import org.example.clientprocessing.dto.CardCreateRequest;
 import org.example.clientprocessing.kafka.CardProducer;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,7 @@ public class CardController {
     }
 
     @PostMapping("/create")
+    @HttpIncomeRequestLog
     public ResponseEntity<String> createCard(@RequestBody CardCreateRequest request) {
         cardProducer.sendCardRequest(request);
         return ResponseEntity.ok("Запрос на создание карты отправлен в Kafka (топик client_cards)");
