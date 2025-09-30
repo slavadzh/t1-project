@@ -1,0 +1,269 @@
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+    <changeSet id="users" author="slava">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="profile"/>
+            </not>
+        </preConditions>
+        <createTable tableName="users">
+            <column name="id" type="bigserial" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="login" type="varchar(128)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="password" type="varchar(128)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="varchar(128)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="client" author="slava">
+        <preConditions>
+            <not>
+                <tableExists tableName="client"/>
+            </not>
+        </preConditions>
+        <createTable tableName="client">
+            <column name="id" type="bigserial" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="VARCHAR(20)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="user_id" type="bigint"/>
+            <column name="first_name" type="varchar(128)"/>
+            <column name="middle_name" type="varchar(128)"/>
+            <column name="last_name" type="varchar(128)"/>
+            <column name="date_of_birth" type="date"/>
+            <column name="document_type" type="varchar(128)"/>
+            <column name="document_id" type="varchar(50)"/>
+            <column name="document_prefix" type="varchar(50)"/>
+            <column name="document_suffix" type="varchar(50)"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="client"
+                                 baseColumnNames="user_id"
+                                 constraintName="user_client_id"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+    <changeSet id="product" author="slava">
+        <preConditions>
+            <not>
+                <tableExists tableName="product"/>
+            </not>
+        </preConditions>
+        <createTable tableName="product">
+            <column name="id" type="bigserial" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="key" type="varchar(10)"/>
+            <column name="create_date" type="DATE"/>
+            <column name="product_id" type="varchar(128)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="client_product" author="slava">
+        <preConditions>
+            <not>
+                <tableExists tableName="client_product"/>
+            </not>
+        </preConditions>
+        <createTable tableName="client_product">
+            <column name="id" type="bigserial" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="open_date" type="TIMESTAMP"/>
+            <column name="close_date" type="TIMESTAMP"/>
+            <column name="status" type="VARCHAR(20)"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="client_product"
+                                 baseColumnNames="client_id"
+                                 constraintName="fk_client_product_client"
+                                 referencedTableName="client"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="client_product"
+                                 baseColumnNames="product_id"
+                                 constraintName="fk_client_product_product"
+                                 referencedTableName="product"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+    <changeSet id="account-1" author="slava">
+        <createTable tableName="account">
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="balance" type="NUMERIC(18,2)" defaultValueNumeric="0.00"/>
+            <column name="interest_rate" type="NUMERIC(5,4)"/>
+            <column name="is_recalc" type="BOOLEAN" defaultValue="false"/>
+            <column name="card_exist" type="BOOLEAN" defaultValue="false"/>
+            <column name="status" type="VARCHAR(20)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="account-2" author="slava">
+        <createTable tableName="card" >
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="card_id" type="VARCHAR(50)">
+                <constraints unique="true"/>
+            </column>
+            <column name="payment_system" type="VARCHAR(50)"/>
+            <column name="status" type="VARCHAR(20)"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="card"
+                baseColumnNames="account_id"
+                constraintName="fk_card_account"
+                referencedTableName="account"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="account-3" author="slava">
+        <createTable tableName="payment" >
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payment_date" type="TIMESTAMP"/>
+            <column name="amount" type="NUMERIC(18,2)"/>
+            <column name="is_credit" type="BOOLEAN"/>
+            <column name="payed_at" type="TIMESTAMP"/>
+            <column name="type" type="VARCHAR(50)"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="payment"
+                baseColumnNames="account_id"
+                constraintName="fk_payment_account"
+                referencedTableName="account"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="account-4" author="slava">
+        <createTable tableName="transaction" >
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="card_id" type="BIGINT"/>
+            <column name="type" type="VARCHAR(50)"/>
+            <column name="amount" type="NUMERIC(18,2)"/>
+            <column name="status" type="VARCHAR(20)"/>
+            <column name="timestamp" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="transaction"
+                baseColumnNames="account_id"
+                constraintName="fk_transaction_account"
+                referencedTableName="account"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="transaction"
+                baseColumnNames="card_id"
+                constraintName="fk_transaction_card"
+                referencedTableName="card"
+                referencedColumnNames="id"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet id="credit-1" author="slava">
+        <createTable tableName="product_registry">
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="interest_rate" type="NUMERIC(5,4)"/>
+            <column name="open_date" type="TIMESTAMP"/>
+            <column name="monthCount" type="int"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="credit-3" author="slava">
+        <createTable tableName="payment_registry" >
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_registry_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payment_date" type="TIMESTAMP"/>
+            <column name="amount" type="NUMERIC(18,2)"/>
+            <column name="interest_rate_amount" type="NUMERIC(18,2)"/>
+            <column name="debt_amount" type="NUMERIC(18,2)"/>
+            <column name="expired" type="BOOLEAN" defaultValue="false"/>
+            <column name="payment_expiration_date" type="TIMESTAMP"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="payment_registry"
+                baseColumnNames="product_registry_id"
+                constraintName="fk_payment_registry_product"
+                referencedTableName="product_registry"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="black_list_registry" author="slava">
+        <createTable tableName="black_list_registry">
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="document_type" type="varchar(128)"/>
+            <column name="document_id" type="varchar(128)"/>
+            <column name="blacklisted_at" type="TIMESTAMP"/>
+            <column name="reason" type="varchar(128)"/>
+            <column name="blacklist_expiration_date" type="varchar(128)"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
