@@ -1,5 +1,6 @@
 package org.example.clientprocessing.controller;
 
+import org.example.aspectservice.annotation.Metric;
 import org.example.clientprocessing.dto.ClientProductDTO;
 import org.example.clientprocessing.entity.ClientProduct;
 import org.example.clientprocessing.service.ClientProductService;
@@ -18,7 +19,9 @@ public class ClientProductController {
     }
 
     @GetMapping
-    public ResponseEntity<?> findAll() {
+    @Metric
+    public ResponseEntity<?> findAll() throws InterruptedException {
+        Thread.sleep(1000);
         return ResponseEntity.ok(clientProductService.findAll());
     }
 

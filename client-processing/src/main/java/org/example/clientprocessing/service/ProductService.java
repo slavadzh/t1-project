@@ -1,5 +1,6 @@
 package org.example.clientprocessing.service;
 
+import org.example.aspectservice.annotation.Cached;
 import org.example.clientprocessing.dto.ProductDTO;
 import org.example.clientprocessing.entity.Product;
 import org.example.clientprocessing.repository.ProductRepository;
@@ -16,6 +17,7 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
+    @Cached
     public List<ProductDTO> findAll() {
         return productRepository.findAll().stream().map(this::toDto).collect(Collectors.toList());
     }
