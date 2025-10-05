@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 public class ClientProductEvent {
     private Long clientId;
     private Long productId;
-    private Double initialBalance;
+    private BigDecimal initialBalance;
 
     public Boolean getRecalc() {
         return isRecalc;
@@ -15,12 +15,12 @@ public class ClientProductEvent {
         isRecalc = recalc;
     }
 
-    public Double getInterestRate() {
+    public BigDecimal getInterestRate() {
         return interestRate;
     }
 
     public void setInterestRate(Double interestRate) {
-        this.interestRate = interestRate;
+        this.interestRate = BigDecimal.valueOf(interestRate);
     }
 
     public BigDecimal getInitialBalance() {
