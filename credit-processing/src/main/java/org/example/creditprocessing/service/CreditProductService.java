@@ -29,11 +29,12 @@ public class CreditProductService {
     public CreditProductService(ProductRegistryRepository productRegistryRepo,
                                 PaymentRegistryRepository paymentRegistryRepo,
                                 CreditCalculationService calculationService,
-                                @Value("${credit.limit}") BigDecimal creditLimit) {
+                                @Value("${credit.limit}") BigDecimal creditLimit,
+                                RestTemplate restTemplate) {
         this.productRegistryRepo = productRegistryRepo;
         this.paymentRegistryRepo = paymentRegistryRepo;
         this.calculationService = calculationService;
-        this.restTemplate = new RestTemplate();
+        this.restTemplate = restTemplate;
         this.creditLimit = creditLimit;
     }
 

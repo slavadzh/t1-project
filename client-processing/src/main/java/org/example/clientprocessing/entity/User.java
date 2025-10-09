@@ -1,6 +1,8 @@
 package org.example.clientprocessing.entity;
 
+import org.example.clientprocessing.enums.Role;
 import jakarta.persistence.*;
+import java.util.Set;
 
 @Entity
 @Table(name = "users")
@@ -17,6 +19,10 @@ public class User {
 
     @Column(nullable = false, unique = true)
     private String email;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role")
+    private Role role;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private Client client;
@@ -59,5 +65,13 @@ public class User {
 
     public void setClient(Client client) {
         this.client = client;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
     }
 }
